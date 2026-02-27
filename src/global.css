@@ -1,2 +1,8 @@
 /* import tailwind */
 @import "tailwindcss";
+
+button {
+  outline: none;
+  border: none;
+  border-width: 0;
+}
