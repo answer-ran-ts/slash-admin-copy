@@ -1,0 +1,78 @@
+---
+description: 本项目（slash-admin-copy）的编码规范和架构约定，适用于所有 React + TypeScript 文件的编写和修改。
+globs: ["src/**/*.tsx", "src/**/*.ts"]
+alwaysApply: true
+---
+
+# 项目编码规范
+
+## 技术栈版本
+
+- React 19 | React Router 7 | Ant Design 6 | TailwindCSS 4 | TypeScript 5.9
+- 构建工具：Rolldown-Vite（`rolldown-vite` 包，Rust 加速）
+- 代码风格：Biome（格式化 + Lint），缩进用 Tab
+
+## 目录结构约定
+
+```
+src/
+├── pages/hooks/     # React Hook 演示页（文件名 useXxx.tsx）
+├── pages/demo/      # 功能演示页
+├── components/      # 共享组件
+├── layouts/         # 布局组件
+└── routes/sections/ # 路由定义
+```
+
+## 组件规范
+
+```tsx
+// ✅ 标准写法
+export default function XxxDemo() {
+  return <div className="p-6">...</div>;
+}
+
+// ✅ 带 Props
+interface Props { title: string; count?: number; }
+const Card: React.FC<Props> = ({ title, count = 0 }) => { ... };
+
+// ❌ 禁止
+const Comp = () => { ... };  // 匿名箭头函数作为默认导出
+```
+
+## TypeScript 规范
+
+- 所有函数参数和返回值必须显式类型
+- 用 `interface` 定义对象类型，`type` 用于联合/交叉类型
+- 禁止使用 `any`，用 `unknown` + 类型收窄替代
+- Canvas context：`canvas.getContext("2d") as CanvasRenderingContext2D`
+
+## 样式规范
+
+- 布局、间距、字体：优先 Tailwind 工具类
+- 复杂交互组件（表单、表格、弹窗）：使用 Ant Design
+- 禁止内联 style，除非动态值无法用 Tailwind 实现
+
+## 路由规范
+
+新页面必须同时完成：
+1. 在 `src/routes/sections/main.tsx` 的 `children` 中添加路由
+2. 在 `src/layouts/simple/index.tsx` 的 `items` 中添加菜单
+
+路径命名：Hook 演示用 `/useXxx`，功能演示用 `/feature-name`（kebab-case）
+
+## 导入规范
+
+```tsx
+// 路径别名
+import Foo from "@/components/foo";   // @ → src/
+
+// 类型导入
+import type { FC } from "react";
+import type { ButtonProps } from "antd";
+```
+
+## 禁止事项
+
+- 不引入新的状态管理库（项目使用纯 React 状态）
+- 不修改 `vite.config.ts` 的构建配置
+- 不在 `useEffect` 依赖数组中漏写依赖项

@@ -38,9 +38,7 @@ export default function UseTransitionDemo() {
 		setQuantity(value);
 		startTransition(async () => {
 			const result = await updateTotal(value);
-			startTransition(() => {
-				setTotal(result);
-			});
+			setTotal(result);
 		});
 	};
 

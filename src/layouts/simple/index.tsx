@@ -13,8 +13,10 @@ const HOOK_ITEMS = [
 	"useCallback",
 	"useId",
 	"useTransition",
+	"useSyncExternalStore",
 ] as const;
 
+const DEMO_ITEMS = ["labubu"] as const;
 type HookKey = (typeof HOOK_ITEMS)[number];
 
 const MENU_ITEMS = [
@@ -28,12 +30,20 @@ const MENU_ITEMS = [
 			label: key,
 		})),
 	},
+	{
+		key: "demo",
+		icon: <UserOutlined />,
+		label: "demo",
+		children: DEMO_ITEMS.map((key) => ({
+			key,
+			icon: <UserOutlined />,
+			label: key,
+		})),
+	},
 ];
 
-const HOOK_KEY_SET = new Set<string>(HOOK_ITEMS);
-
+const KEY_SET = new Set<string>([...HOOK_ITEMS, ...DEMO_ITEMS]);
 const DEFAULT_KEY: HookKey = "useActionState";
-
 const SimpleLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
 	const [collapsed, setCollapsed] = useState(false);
 	const { pathname } = useLocation();
@@ -43,11 +53,11 @@ const SimpleLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => 
 	} = theme.useToken();
 
 	const currentKey = pathname.slice(1);
-	const selectedKey = HOOK_KEY_SET.has(currentKey) ? currentKey : DEFAULT_KEY;
+	const selectedKey = KEY_SET.has(currentKey) ? currentKey : DEFAULT_KEY;
 
 	const handleMenuClick = useCallback(
 		({ key }: { key: string }) => {
-			if (HOOK_KEY_SET.has(key)) navigate(`/${key}`);
+			if (KEY_SET.has(key)) navigate(`/${key}`);
 		},
 		[navigate],
 	);

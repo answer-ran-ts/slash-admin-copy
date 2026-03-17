@@ -7,6 +7,8 @@ import UseStateDemo from "@/pages/hooks/useState";
 import UseIdDemo from "@/pages/hooks/useId";
 import UseRefDemo from "@/pages/hooks/useRef";
 import UseTransitionDemo from "@/pages/hooks/useTransiton";
+import LabubuDemo from "@/pages/demo/labubu";
+import UseSyncExternalStoreDemo from "@/pages/hooks/useSyncExternalStore";
 export const mainRoutes = [
 	{
 		path: "/",
@@ -24,6 +26,8 @@ export const mainRoutes = [
 			{ path: "useId", element: <UseIdDemo /> },
 			{ path: "useRef", element: <UseRefDemo /> },
 			{ path: "useTransition", element: <UseTransitionDemo /> },
+			{ path: "useSyncExternalStore", element: <UseSyncExternalStoreDemo /> },
+			{ path: "labubu", element: <LabubuDemo /> },
 		],
 	},
 ];
